@@ -13,8 +13,8 @@ import 'login_viewmodel.dart';
 class LoginView extends StackedView<LoginViewModel> {
   LoginView({Key? key}) : super(key: key);
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController(text: 'test@test.com');
-  final _passwordController = TextEditingController(text: '12345678');
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
   final _emailFocusNode = FocusNode();
   final _passwordFocusNode = FocusNode();
 
@@ -47,25 +47,8 @@ class LoginView extends StackedView<LoginViewModel> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      verticalSpace(60),
-                      Container(
-                        height: 200,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          gradient: primaryGradient,
-                        ),
-                        child: const Center(
-                          child: Icon(
-                            Icons.local_florist,
-                            size: 80,
-                            color: iconOnPrimary,
-                          ),
-                        ),
-                      ),
-
                       verticalSpace(40),
 
-                      // Welcome text
                       const Text(
                         'Welcome Back',
                         style: TextStyle(
@@ -89,7 +72,6 @@ class LoginView extends StackedView<LoginViewModel> {
 
                       verticalSpace(40),
 
-                      // Email field
                       CTextField(
                         hintText: 'Email',
                         controller: _emailController,
